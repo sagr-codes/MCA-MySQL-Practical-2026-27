@@ -19,3 +19,4 @@ Daily MySQL practical exercises, SQL solutions, database design and learning evi
 | Day 03 | SELECT Queries | Pending |
 | Day 04 | Operators | Pending |
 | Day 05 | Aggregate Functions | Pending |
+|hello|f|f|f|
