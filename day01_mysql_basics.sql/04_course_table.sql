@@ -18,8 +18,14 @@ CREATE TABLE course
     course_id INT PRIMARY KEY AUTO_INCREMENT,
 
     course_name VARCHAR(100) NOT NULL UNIQUE,
+    
+    course_code VARCHAR(40) UNIQUE NOT NULL,
+    
+    course_duration INT CHECK (course_duration > 0),
 
-    credits INT NOT NULL DEFAULT 3,
+    fees INT NOT CHECK (course_duration > 0),
+	
+    status VARCHAR(20) DEFAULT 'Active',
 
     department_id INT NOT NULL,
 

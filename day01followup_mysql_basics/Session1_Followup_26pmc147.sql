@@ -37,7 +37,7 @@ WHERE student_id = 2;
 
 -- Exercise 2: Increase all course fees by 10%
 UPDATE course
-SET credits = credits + 1;
+SET fees = fees * 0.1;
  -- SET SQL_SAFE_UPDATES = 0;
 
 -- Exercise 3: Delete Amit Singh's record
