@@ -8,7 +8,7 @@ Constraints used:
 3. NOT NULL
 4. UNIQUE
 5. DEFAULT
-6. FOREIGN KEY
+6.. FOREIGN KEY
 */
 
 USE college_db;
