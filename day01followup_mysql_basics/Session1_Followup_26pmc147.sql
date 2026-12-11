@@ -1,52 +1,119 @@
--- Insert additional departments
+-- =====================================================
+-- FOLLOW-UP EXERCISE
+-- DATABASE: college_db
+-- name sagar
+-- regno 26pmc147
+-- =====================================================
+
 USE college_db;
+
+
+-- =====================================================
+-- PART A: INSERTING ADDITIONAL DATA
+-- =====================================================
+
+-- Exercise 1: Insert additional departments
+
 INSERT INTO department (department_name, building)
 VALUES
 ('Science', 'Block C'),
-('Arts', 'Block D'),('Commerce', 'Block E');
+('Arts', 'Block D'),
+('Commerce', 'Block E');
 
--- Insert additional students (ensure department_id values match existing departments):
-USE college_db;
-INSERT INTO student (student_name, email, age, admission_date, department_id) 
-VALUES 
+
+-- Check inserted departments
+
+SELECT * FROM department;
+
+
+-- Exercise 2: Insert additional students
+
+INSERT INTO student
+(student_name, email, age, admission_date, department_id)
+VALUES
 ('Priya Sharma', 'priya@gmail.com', 19, '2026-06-15', 1),
 ('Rahul Nair', 'rahul@gmail.com', 22, '2025-06-01', 2),
 ('Meera Joseph', 'meera@gmail.com', 20, '2026-07-10', 1),
 ('Amit Singh', 'amit@gmail.com', 18, '2026-06-20', 3);
 
--- Insert courses (you must have created the course table in Section 9):
-USE college_db;
-INSERT INTO course (course_name, credits, department_id)
+
+-- Check inserted students
+
+SELECT * FROM student;
+
+
+-- Exercise 3: Insert courses
+-- Ensure the course table has been created.
+-- Ensure department_id values match existing departments.
+
+INSERT INTO course
+(course_name, course_code, course_duration, fees, course_status, department_id)
 VALUES
-('BSc Computer Science', 3, 1),
-('BCom', 3, 2),
-('BA English', 3, 1);
-select * from course;
-select * from department;
-select * from student;
+('BSc Computer Science', 'bcs', 3, 20000, 'Active', 1),
+('BCom', 'bm', 3, 20000, 'Active', 2),
+('BA English', 'bae', 3, 20000, 'Active', 1);
+
+
+-- Check all inserted records
+
+SELECT * FROM course;
+SELECT * FROM department;
+SELECT * FROM student;
 
 
 -- =====================================================
 -- PART B: MODIFYING DATA (UPDATE & DELETE)
 -- =====================================================
 
--- Exercise 1: Update a single record
+-- Exercise 4: Update a single student record
+-- Change the department of student_id 2 to department_id 2.
+
 UPDATE student
 SET department_id = 2
 WHERE student_id = 2;
 
--- Exercise 2: Increase all course fees by 10%
-UPDATE course
-SET fees = fees * 0.1;
- -- SET SQL_SAFE_UPDATES = 0;
 
--- Exercise 3: Delete Amit Singh's record
+-- Verify updated record
+
+SELECT * FROM student
+WHERE student_id = 2;
+
+
+-- Exercise 5: Increase all course fees by 10%
+
+-- Temporarily disable safe update mode
+
+SET SQL_SAFE_UPDATES = 0;
+
+UPDATE course
+SET fees = fees * 1.10;
+
+-- Enable safe update mode again
+
+SET SQL_SAFE_UPDATES = 0;
+
+
+-- Verify updated course fees
+
+SELECT * FROM course;
+
+
+-- Exercise 6: Delete Amit Singh's record
+
 DELETE FROM student
 WHERE student_name = 'Amit Singh';
 
--- Exercise 4: Safe delete practice
--- Attempt to delete Science department
--- This may fail because students reference department_id = 3.
+
+-- Verify deletion
+
+SELECT * FROM student
+WHERE student_name = 'Amit Singh';
+
+
+-- Exercise 7: Attempt to delete Science department
+-- This may fail if students or courses reference department_id = 3.
+-- Foreign key constraints prevent deleting referenced departments.
+
 DELETE FROM department
 WHERE department_id = 3;
 
@@ -55,52 +122,91 @@ WHERE department_id = 3;
 -- PART C: ALTERING TABLE STRUCTURE
 -- =====================================================
 
--- Exercise 5: Add phone_number column
+-- Exercise 8: Add phone_number column to student table
+
 ALTER TABLE student
 ADD COLUMN phone_number VARCHAR(15);
 
--- Exercise 6: Modify student_name column
+
+-- Verify new column
+
+DESCRIBE student;
+
+
+-- Exercise 9: Modify student_name column size
+
 ALTER TABLE student
 MODIFY COLUMN student_name VARCHAR(100);
 
--- Exercise 7: Drop building column
+
+-- Verify modified column
+
+DESCRIBE student;
+
+
+-- Exercise 10: Drop building column from department table
+
 ALTER TABLE department
 DROP COLUMN building;
+
+
+-- Verify department table structure
+
+DESCRIBE department;
 
 
 -- =====================================================
 -- PART D: QUERYING DATA
 -- =====================================================
 
--- Exercise 8: Students older than 20 in department 1
+-- Exercise 11: Find students older than 20
+-- Belonging to department_id 1.
+
 SELECT *
 FROM student
-WHERE age >= 20 AND department_id = 1;
+WHERE age > 20
+AND department_id = 1;
 
--- Exercise 9: Find students with Gmail addresses
+
+-- Exercise 12: Find students with Gmail addresses
+
 SELECT *
 FROM student
 WHERE email LIKE '%@gmail.com';
 
--- Exercise 10: Sort students by admission date (newest first)
+
+-- Exercise 13: Sort students by admission date
+-- Newest admission first.
+
 SELECT *
 FROM student
 ORDER BY admission_date DESC;
 
--- Exercise 11: Total number of students
+
+-- Exercise 14: Find total number of students
+
 SELECT COUNT(*) AS total_students
 FROM student;
 
--- Exercise 11: Average age of students
+
+-- Exercise 15: Find average age of students
+
 SELECT AVG(age) AS average_age
 FROM student;
 
--- Exercise 12: Number of students in each department
-SELECT department_id, COUNT(*) AS student_count
+
+-- Exercise 16: Count students in each department
+
+SELECT
+    department_id,
+    COUNT(*) AS student_count
 FROM student
 GROUP BY department_id;
 
--- Exercise 13: INNER JOIN student and department tables
+
+-- Exercise 17: INNER JOIN student and department tables
+-- Display student name, email and department name.
+
 SELECT
     student.student_name,
     student.email,
@@ -111,6 +217,24 @@ ON student.department_id = department.department_id;
 
 
 -- =====================================================
+-- FINAL VERIFICATION
+-- =====================================================
+
+-- Display all students
+
+SELECT * FROM student;
+
+
+-- Display all departments
+
+SELECT * FROM department;
+
+
+-- Display all courses
+
+SELECT * FROM course;
+
+
+-- =====================================================
 -- END OF FOLLOW-UP EXERCISE
--- ===================================================
-select * from student;
+-- =====================================================
