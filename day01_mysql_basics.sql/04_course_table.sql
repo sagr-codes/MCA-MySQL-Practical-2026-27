@@ -23,9 +23,9 @@ CREATE TABLE course
     
     course_duration INT CHECK (course_duration > 0),
 
-    fees INT NOT CHECK (course_duration > 0),
+    fees INT NOT CHECK (fees > 0),
 	
-    status VARCHAR(20) DEFAULT 'Active',
+    department_status VARCHAR(20) DEFAULT 'Active',
 
     department_id INT NOT NULL,
 

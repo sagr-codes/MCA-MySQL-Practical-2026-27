@@ -4,7 +4,7 @@ Constraints used:
 2. AUTO_INCREMENT 
 3. NOT NULL 
 4. UNIQUE 
-5. DEFAULT 
+5. DEFAULT.
 */ 
 
 USE college_db;
