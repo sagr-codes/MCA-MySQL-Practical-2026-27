@@ -54,3 +54,6 @@ Screenshots
 - **Query 3 (EX 11AGGREGATION):** [View Screenshot](screenshots/ex11_count.png) [View Screenshot](screenshots/ex11_age.png)
 - **Query 3 (EX 12GROUPING):** [View Screenshot](screenshots/ex12.png)
 - **Query 3 (EX 13JOIN):** [View Screenshot](screenshots/ex13.png)
+
+- <img width="1415" height="998" alt="image" src="https://github.com/user-attachments/assets/c34696d5-c3d5-4025-aeec-8e6c3377500f" />
+
