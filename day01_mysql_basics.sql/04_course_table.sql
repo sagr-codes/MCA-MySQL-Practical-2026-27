@@ -8,7 +8,7 @@ Constraints used:
 3. NOT NULL
 4. UNIQUE
 5. DEFAULT
-6.. FOREIGN KEY
+6. FOREIGN KEY
 */
 
 USE college_db;
@@ -23,15 +23,15 @@ CREATE TABLE course
     
     course_duration INT CHECK (course_duration > 0),
 
-    fees INT NOT CHECK (fees > 0),
+    fees INT CHECK (fees > 0),
 	
-    department_status VARCHAR(20) DEFAULT 'Active',
+    course_status VARCHAR(20) DEFAULT 'Active',
 
     department_id INT NOT NULL,
 
     FOREIGN KEY (department_id)
     REFERENCES department(department_id)
 );
-
+drop table course;
 -- Display the table structure
 DESCRIBE course;
